@@ -8879,7 +8879,11 @@
   "c0fc97d53012261d": "Klistra in en kod",
   "87bf5fac913854c3": "Godkänner…",
   "ff2be1207818c3c8": "Välj vad den får göra",
-  "0c4ec0d50bf9f420": ["Godkänn ", ["level"]],
+  "2dd4294348d6568a": "Godkänn autoläge",
+  "a3fbbd8429453bcd": "Godkänn automatiskt godkännande av ändringar",
+  "c0017b9292ee717f": "Godkänn full åtkomst",
+  "c1be15c2e311dfbc": "Godkänn endast läsning",
+  "231b109d25968db9": "Godkänn övervakat läge",
   "64a47e3d433dc74c": "Nekar…",
   "1017e5f07acb58b8": "Stäng den här sidan och starta inloggningen igen från din agent.",
   "dfcb681be96b3254": [

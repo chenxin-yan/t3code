@@ -9012,7 +9012,11 @@
   "c0fc97d53012261d": "Code einfügen",
   "87bf5fac913854c3": "Wird genehmigt…",
   "ff2be1207818c3c8": "Wähle, was es tun darf",
-  "0c4ec0d50bf9f420": [["level"], " genehmigen"],
+  "2dd4294348d6568a": "Auto-Modus genehmigen",
+  "a3fbbd8429453bcd": "Automatisches Annehmen von Änderungen genehmigen",
+  "c0017b9292ee717f": "Vollzugriff genehmigen",
+  "c1be15c2e311dfbc": "Nur-Lese-Zugriff genehmigen",
+  "231b109d25968db9": "Beaufsichtigten Zugriff genehmigen",
   "64a47e3d433dc74c": "Wird abgelehnt…",
   "1017e5f07acb58b8": "Schließe diese Seite und starte die Anmeldung erneut über deinen Agenten.",
   "dfcb681be96b3254": [

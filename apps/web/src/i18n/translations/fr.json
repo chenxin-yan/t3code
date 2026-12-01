@@ -8985,7 +8985,11 @@
   "c0fc97d53012261d": "Coller un code",
   "87bf5fac913854c3": "Approbation…",
   "ff2be1207818c3c8": "Choisissez ce qu’il peut faire",
-  "0c4ec0d50bf9f420": ["Approuver ", ["level"]],
+  "2dd4294348d6568a": "Approuver le mode auto",
+  "a3fbbd8429453bcd": "Approuver l’acceptation automatique des modifications",
+  "c0017b9292ee717f": "Approuver l’accès complet",
+  "c1be15c2e311dfbc": "Approuver la lecture seule",
+  "231b109d25968db9": "Approuver le mode supervisé",
   "64a47e3d433dc74c": "Refus…",
   "1017e5f07acb58b8": "Fermez cette page et relancez la connexion depuis votre agent.",
   "dfcb681be96b3254": [

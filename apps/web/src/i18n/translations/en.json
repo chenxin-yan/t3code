@@ -8780,7 +8780,11 @@
   "c0fc97d53012261d": "Paste a code",
   "87bf5fac913854c3": "Approving…",
   "ff2be1207818c3c8": "Choose what it may do",
-  "0c4ec0d50bf9f420": ["Approve ", ["level"]],
+  "2dd4294348d6568a": "Approve Auto",
+  "a3fbbd8429453bcd": "Approve Auto-accept edits",
+  "c0017b9292ee717f": "Approve Full access",
+  "c1be15c2e311dfbc": "Approve Read only",
+  "231b109d25968db9": "Approve Supervised",
   "64a47e3d433dc74c": "Denying…",
   "1017e5f07acb58b8": "Close this page and start the sign-in again from your agent.",
   "dfcb681be96b3254": [

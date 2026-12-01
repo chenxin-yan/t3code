@@ -14,7 +14,7 @@ import { EyeIcon, type LucideIcon } from "lucide-react";
 import type * as Context from "effect/Context";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
-import { msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
+import { derive, msg, T, useGT, useMessages, Var, type Msg } from "gt-react";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { m, type MessageResolver } from "../../i18n/messages";
@@ -46,6 +46,16 @@ export const accessConfig: Record<
   },
   ...runtimeModeConfig,
 };
+
+// The levels as the Approve button names them. derive() makes each one its own sentence in the
+// catalogs, so a translation can inflect the level instead of pasting its label in.
+const APPROVED_LEVEL = {
+  "read-only": "Read only",
+  "approval-required": "Supervised",
+  "auto-accept-edits": "Auto-accept edits",
+  auto: "Auto",
+  "full-access": "Full access",
+} as const satisfies Record<AuthMcpClientAccess, string>;
 
 const ARM_DELAY_MS = 700;
 const UNSAFE_REDIRECT = msg("The environment returned an address this page will not open.");
@@ -405,7 +415,7 @@ export function McpConsent({
               ? gt`Approving…`
               : approveLevel === null
                 ? gt`Choose what it may do`
-                : gt`Approve ${{ level: messages(accessConfig[approveLevel].label) }}`}
+                : gt`Approve ${derive(APPROVED_LEVEL[approveLevel])}`}
           </Button>
           <Button
             disabled={pending !== null}
