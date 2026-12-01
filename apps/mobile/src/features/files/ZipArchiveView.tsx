@@ -560,6 +560,7 @@ export function ZipArchiveView(props: {
   const entryOpen = selected !== null;
   usePreventRemove(entryOpen, () => setSelection(null));
   const headerInset = useContentTopInset();
+  const size = formatAttachmentSize(props.sizeBytes, messages);
   return (
     <View className="flex-1 bg-sheet">
       {entryOpen ? null : (
@@ -571,8 +572,8 @@ export function ZipArchiveView(props: {
                 ? gt`${plural(
                     { count: archive.fileCount },
                     {
-                      one: part`${{ count: archive.fileCount }} file · ${{ size: formatAttachmentSize(props.sizeBytes, messages) }}`,
-                      other: part`${{ count: archive.fileCount }} files · ${{ size: formatAttachmentSize(props.sizeBytes, messages) }}`,
+                      one: part`${{ count: archive.fileCount }} file · ${{ size }}`,
+                      other: part`${{ count: archive.fileCount }} files · ${{ size }}`,
                     },
                   )}`
                 : gt`${plural(

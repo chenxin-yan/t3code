@@ -441,6 +441,7 @@ export function ThemeSearchSection({
                 (theme) => theme.collection?.id === extension.collectionId,
               );
               const action = isInstalled ? gt`Update` : gt`Install`;
+              const formatted = downloadFormat.format(extension.downloadCount);
               return (
                 <article
                   className="group flex min-w-0 flex-col gap-3 rounded-xl border border-border/70 bg-card/60 p-3 transition-colors hover:bg-accent/20"
@@ -455,8 +456,8 @@ export function ThemeSearchSection({
                         {gt`${plural(
                           { count: extension.downloadCount },
                           {
-                            one: part`${{ formatted: downloadFormat.format(extension.downloadCount) }} download`,
-                            other: part`${{ formatted: downloadFormat.format(extension.downloadCount) }} downloads`,
+                            one: part`${{ formatted }} download`,
+                            other: part`${{ formatted }} downloads`,
                           },
                         )}`}
                       </p>

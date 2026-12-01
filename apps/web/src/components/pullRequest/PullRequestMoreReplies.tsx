@@ -14,6 +14,7 @@ export function PullRequestMoreReplies({
   const gt = useGT();
   const openLink = useOpenLink(threadRef);
   if (!hasMoreReplies) return null;
+  const formatted = moreReplies.toLocaleString();
   return (
     <div className="flex flex-wrap items-baseline gap-2 py-1 text-xs text-muted-foreground">
       <span>
@@ -21,8 +22,8 @@ export function PullRequestMoreReplies({
           ? gt`${plural(
               { count: moreReplies },
               {
-                one: part`${{ formatted: moreReplies.toLocaleString() }} more reply`,
-                other: part`${{ formatted: moreReplies.toLocaleString() }} more replies`,
+                one: part`${{ formatted }} more reply`,
+                other: part`${{ formatted }} more replies`,
               },
             )}`
           : gt`More replies`}

@@ -26,6 +26,7 @@ export function ApprovalText({
   const [endClipped, setEndClipped] = useState(false);
   const { parts, tail, hiddenLength } = approvalTextParts(text);
   const cut = hiddenLength > 0;
+  const hidden = hiddenLength.toLocaleString();
   return (
     <>
       <ApprovalTextBox
@@ -41,8 +42,8 @@ export function ApprovalText({
             {gt`${plural(
               { count: hiddenLength },
               {
-                one: gtPart`… ${{ hidden: hiddenLength.toLocaleString() }} character in the middle is not shown.`,
-                other: gtPart`… ${{ hidden: hiddenLength.toLocaleString() }} characters in the middle are not shown.`,
+                one: gtPart`… ${{ hidden }} character in the middle is not shown.`,
+                other: gtPart`… ${{ hidden }} characters in the middle are not shown.`,
               },
             )} The text ends with:`}
           </span>

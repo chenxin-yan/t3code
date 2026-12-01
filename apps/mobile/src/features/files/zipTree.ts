@@ -140,6 +140,7 @@ export function zipDownloadTimeLeft(
   const seconds = Math.ceil(
     ((input.totalBytes - input.receivedBytes) * input.elapsedMs) / input.receivedBytes / 1000,
   );
+  const minutes = Math.ceil(seconds / 60);
   return seconds < 60
     ? resolve(
         msg`${plural(
@@ -152,10 +153,10 @@ export function zipDownloadTimeLeft(
       )
     : resolve(
         msg`${plural(
-          { minutes: Math.ceil(seconds / 60) },
+          { minutes },
           {
-            one: gtPart`About ${{ minutes: Math.ceil(seconds / 60) }} minute left`,
-            other: gtPart`About ${{ minutes: Math.ceil(seconds / 60) }} minutes left`,
+            one: gtPart`About ${{ minutes }} minute left`,
+            other: gtPart`About ${{ minutes }} minutes left`,
           },
         )}`,
       );

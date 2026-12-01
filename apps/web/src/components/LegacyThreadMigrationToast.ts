@@ -16,6 +16,7 @@ export function startLegacyThreadMigrationToast(): () => void {
     (migration) => {
       if (migration?.status === "running") {
         if (toastId !== null) return;
+        const total = migration.totalThreadCount.toLocaleString();
         toastId = toastManager.add({
           type: "loading",
           title: m(msg("Restoring your threads…")),
@@ -23,8 +24,8 @@ export function startLegacyThreadMigrationToast(): () => void {
             msg`${plural(
               { count: migration.totalThreadCount },
               {
-                one: part`Migrating ${{ total: migration.totalThreadCount.toLocaleString() }} thread from the previous version. You can keep working while this finishes.`,
-                other: part`Migrating ${{ total: migration.totalThreadCount.toLocaleString() }} threads from the previous version. You can keep working while this finishes.`,
+                one: part`Migrating ${{ total }} thread from the previous version. You can keep working while this finishes.`,
+                other: part`Migrating ${{ total }} threads from the previous version. You can keep working while this finishes.`,
               },
             )}`,
           ),
