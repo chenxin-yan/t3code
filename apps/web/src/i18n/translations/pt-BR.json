@@ -8963,7 +8963,11 @@
   "c0fc97d53012261d": "Colar um código",
   "87bf5fac913854c3": "Aprovando…",
   "ff2be1207818c3c8": "Escolha o que ele pode fazer",
-  "0c4ec0d50bf9f420": ["Aprovar ", ["level"]],
+  "2dd4294348d6568a": "Aprovar modo automático",
+  "a3fbbd8429453bcd": "Aprovar a aceitação automática de edições",
+  "c0017b9292ee717f": "Aprovar acesso total",
+  "c1be15c2e311dfbc": "Aprovar somente leitura",
+  "231b109d25968db9": "Aprovar modo supervisionado",
   "64a47e3d433dc74c": "Negando…",
   "1017e5f07acb58b8": "Feche esta página e inicie o login novamente pelo seu agente.",
   "dfcb681be96b3254": [

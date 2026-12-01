@@ -8923,7 +8923,11 @@
   "c0fc97d53012261d": "Pegar un código",
   "87bf5fac913854c3": "Aprobando…",
   "ff2be1207818c3c8": "Elige lo que puede hacer",
-  "0c4ec0d50bf9f420": ["Aprobar ", ["level"]],
+  "2dd4294348d6568a": "Aprobar modo automático",
+  "a3fbbd8429453bcd": "Aprobar la aceptación automática de ediciones",
+  "c0017b9292ee717f": "Aprobar acceso completo",
+  "c1be15c2e311dfbc": "Aprobar solo lectura",
+  "231b109d25968db9": "Aprobar modo supervisado",
   "64a47e3d433dc74c": "Denegando…",
   "1017e5f07acb58b8": "Cierra esta página y vuelve a iniciar sesión desde tu agente.",
   "dfcb681be96b3254": [

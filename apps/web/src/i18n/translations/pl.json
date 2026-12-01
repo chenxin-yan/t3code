@@ -9862,7 +9862,11 @@
   "c0fc97d53012261d": "Wklej kod",
   "87bf5fac913854c3": "Zatwierdzanie…",
   "ff2be1207818c3c8": "Wybierz, co może robić",
-  "0c4ec0d50bf9f420": ["Zatwierdź ", ["level"]],
+  "2dd4294348d6568a": "Zatwierdź tryb automatyczny",
+  "a3fbbd8429453bcd": "Zatwierdź automatyczne akceptowanie zmian",
+  "c0017b9292ee717f": "Zatwierdź pełny dostęp",
+  "c1be15c2e311dfbc": "Zatwierdź tylko odczyt",
+  "231b109d25968db9": "Zatwierdź tryb nadzorowany",
   "64a47e3d433dc74c": "Odrzucanie…",
   "1017e5f07acb58b8": "Zamknij tę stronę i rozpocznij logowanie ponownie ze swojego agenta.",
   "dfcb681be96b3254": [
