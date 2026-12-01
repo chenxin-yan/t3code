@@ -347,12 +347,13 @@ export function threadListV2ShowMoreAccessibilityLabel(
   hiddenCount: number,
   resolve: MessageResolver = m,
 ): string {
+  const count = Math.min(hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT);
   return resolve(
     msg`${plural(
-      { count: Math.min(hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT) },
+      { count },
       {
-        one: gtPart`Show ${{ count: Math.min(hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT) }} more settled thread`,
-        other: gtPart`Show ${{ count: Math.min(hiddenCount, THREAD_LIST_V2_SETTLED_PAGE_COUNT) }} more settled threads`,
+        one: gtPart`Show ${{ count }} more settled thread`,
+        other: gtPart`Show ${{ count }} more settled threads`,
       },
     )}`,
   );

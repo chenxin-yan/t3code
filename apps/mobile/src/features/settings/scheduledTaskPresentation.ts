@@ -135,12 +135,13 @@ export function formatNextScheduledTaskRun(
         )}`,
       );
     }
+    const hours = Math.round(remaining / HOUR);
     return resolve(
       msg`${plural(
-        { count: Math.round(remaining / HOUR) },
+        { count: hours },
         {
-          one: part`Next run in ${{ count: Math.round(remaining / HOUR) }} hour`,
-          other: part`Next run in ${{ count: Math.round(remaining / HOUR) }} hours`,
+          one: part`Next run in ${{ count: hours }} hour`,
+          other: part`Next run in ${{ count: hours }} hours`,
         },
       )}`,
     );

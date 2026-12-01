@@ -155,12 +155,13 @@ export function formatSkippedDomains(
     return resolve(
       msg`${{ domains: domains.slice(0, -1).join(", ") }} and ${{ last: domains.at(-1) }}`,
     );
+  const firstDomains = domains.slice(0, 3).join(", ");
   return resolve(
     msg`${plural(
       { count: domains.length - 3 },
       {
-        one: part`${{ domains: domains.slice(0, 3).join(", ") }} and ${{ count: domains.length - 3 }} more`,
-        other: part`${{ domains: domains.slice(0, 3).join(", ") }} and ${{ count: domains.length - 3 }} more`,
+        one: part`${{ domains: firstDomains }} and ${{ count: domains.length - 3 }} more`,
+        other: part`${{ domains: firstDomains }} and ${{ count: domains.length - 3 }} more`,
       },
     )}`,
   );

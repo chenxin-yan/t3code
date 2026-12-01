@@ -225,12 +225,13 @@ function QuitStep({
 function cookieCountLabel(count: number | undefined, resolve: MessageResolver): string | undefined {
   if (count === undefined) return undefined;
   if (count === 0) return resolve(msg("no cookies"));
+  const formatted = count.toLocaleString();
   return resolve(
     msg`${plural(
       { count },
       {
-        one: part`${{ formatted: count.toLocaleString() }} cookie`,
-        other: part`${{ formatted: count.toLocaleString() }} cookies`,
+        one: part`${{ formatted }} cookie`,
+        other: part`${{ formatted }} cookies`,
       },
     )}`,
   );
@@ -565,6 +566,8 @@ function DoneStep({
   const gt = useGT();
   const m = useMessages();
   const environment = destinationEnvironmentName;
+  const importedFormatted = imported.toLocaleString();
+  const skippedFormatted = skipped.toLocaleString();
   return (
     <>
       <DialogHeader>
@@ -573,16 +576,16 @@ function DoneStep({
             ? gt`${plural(
                 { count: imported },
                 {
-                  one: part`Imported ${{ formatted: imported.toLocaleString() }} cookie`,
-                  other: part`Imported ${{ formatted: imported.toLocaleString() }} cookies`,
+                  one: part`Imported ${{ formatted: importedFormatted }} cookie`,
+                  other: part`Imported ${{ formatted: importedFormatted }} cookies`,
                 },
               )}`
             : skipped > 0
               ? gt`${plural(
                   { count: skipped },
                   {
-                    one: part`Skipped ${{ formatted: skipped.toLocaleString() }} cookie`,
-                    other: part`Skipped ${{ formatted: skipped.toLocaleString() }} cookies`,
+                    one: part`Skipped ${{ formatted: skippedFormatted }} cookie`,
+                    other: part`Skipped ${{ formatted: skippedFormatted }} cookies`,
                   },
                 )}`
               : gt`No cookies found`}
@@ -593,8 +596,8 @@ function DoneStep({
               ? gt`${plural(
                   { count: skipped },
                   {
-                    one: part`Added to ${{ target: targetName }} for ${{ environment }}. ${{ formatted: skipped.toLocaleString() }} cookie skipped.`,
-                    other: part`Added to ${{ target: targetName }} for ${{ environment }}. ${{ formatted: skipped.toLocaleString() }} cookies skipped.`,
+                    one: part`Added to ${{ target: targetName }} for ${{ environment }}. ${{ formatted: skippedFormatted }} cookie skipped.`,
+                    other: part`Added to ${{ target: targetName }} for ${{ environment }}. ${{ formatted: skippedFormatted }} cookies skipped.`,
                   },
                 )}`
               : gt`Added to ${{ target: targetName }} for ${{ environment }}.`

@@ -240,6 +240,7 @@ export async function rewindToMessage(input: {
       },
     );
     if (unrestored.length > 0) {
+      const unrestoredNames = unrestored.join(", ");
       toastManager.add({
         type: "warning",
         title: m(msg("Some repositories were not rewound")),
@@ -247,8 +248,8 @@ export async function rewindToMessage(input: {
           msg`${plural(
             { count: unrestored.length },
             {
-              one: part`${{ repositories: unrestored.join(", ") }} had no snapshot from before these turns, so it keeps the changes. Check the uncommitted changes there.`,
-              other: part`${{ repositories: unrestored.join(", ") }} had no snapshot from before these turns, so they keep the changes. Check the uncommitted changes there.`,
+              one: part`${{ repositories: unrestoredNames }} had no snapshot from before these turns, so it keeps the changes. Check the uncommitted changes there.`,
+              other: part`${{ repositories: unrestoredNames }} had no snapshot from before these turns, so they keep the changes. Check the uncommitted changes there.`,
             },
           )}`,
         ),

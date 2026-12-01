@@ -140,13 +140,14 @@ export function ComposerEditor({
         warnings.push(
           gt`Some attachments could not be copied. Reconnect to the source environment and copy them again.`,
         );
+      const titles = result.skippedThreads.map((title) => `"${title}"`).join(", ");
       if (result.skippedThreads.length > 0)
         warnings.push(
           gt`${plural(
             { count: result.skippedThreads.length },
             {
-              one: part`${{ titles: result.skippedThreads.map((title) => `"${title}"`).join(", ") }} is on another machine.`,
-              other: part`${{ titles: result.skippedThreads.map((title) => `"${title}"`).join(", ") }} are on another machine.`,
+              one: part`${{ titles }} is on another machine.`,
+              other: part`${{ titles }} are on another machine.`,
             },
           )}`,
         );

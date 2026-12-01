@@ -130,6 +130,7 @@ export default function NotebookPreview(props: {
       preloadObserver.disconnect();
     };
   }, [outputCount]);
+  const formatted = props.notebook.cells.length.toLocaleString();
   return (
     <>
       <div
@@ -139,8 +140,8 @@ export default function NotebookPreview(props: {
         {gt`${plural(
           { count: props.notebook.cells.length },
           {
-            one: part`${{ formatted: props.notebook.cells.length.toLocaleString() }} cell`,
-            other: part`${{ formatted: props.notebook.cells.length.toLocaleString() }} cells`,
+            one: part`${{ formatted }} cell`,
+            other: part`${{ formatted }} cells`,
           },
         )}`}{" "}
         · {props.notebook.language}

@@ -594,6 +594,7 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
     () => summaryViewByScopeKey.get(viewKey)?.order ?? "newest",
   );
   const visibleItems = orderPullRequestComments(recentItems, commentOrder);
+  const olderShown = Math.min(hiddenConversationCount, COMMENT_PAGE);
   const showOldestCommentsButton =
     hiddenConversationCount > 0 ? (
       <Button
@@ -605,8 +606,8 @@ export const PullRequestSummaryTab = memo(function PullRequestSummaryTab({
         {gt`${plural(
           { count: hiddenConversationCount },
           {
-            one: part`Show ${{ shown: Math.min(hiddenConversationCount, COMMENT_PAGE) }} older conversation (${{ count: hiddenConversationCount }} hidden)`,
-            other: part`Show ${{ shown: Math.min(hiddenConversationCount, COMMENT_PAGE) }} older conversations (${{ count: hiddenConversationCount }} hidden)`,
+            one: part`Show ${{ shown: olderShown }} older conversation (${{ count: hiddenConversationCount }} hidden)`,
+            other: part`Show ${{ shown: olderShown }} older conversations (${{ count: hiddenConversationCount }} hidden)`,
           },
         )}`}
       </Button>

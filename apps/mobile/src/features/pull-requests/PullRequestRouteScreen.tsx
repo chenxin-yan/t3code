@@ -1386,15 +1386,16 @@ function PullRequestFileRouteContent({ route }: PullRequestFileRouteProps) {
         : []),
     ],
   };
+  const fileCount = Math.max(reportedFileCount ?? 0, data.files.length);
   return (
     <View className="flex-1 android:bg-header ios:bg-screen">
       <AppBar
         title={title}
         subtitle={`${commit ? commit.slice(0, 7) : `#${route.params.number}`} · ${gt`${plural(
-          { count: Math.max(reportedFileCount ?? 0, data.files.length) },
+          { count: fileCount },
           {
-            one: part`${{ count: Math.max(reportedFileCount ?? 0, data.files.length) }} file`,
-            other: part`${{ count: Math.max(reportedFileCount ?? 0, data.files.length) }} files`,
+            one: part`${{ count: fileCount }} file`,
+            other: part`${{ count: fileCount }} files`,
           },
         )}`}${
           filter.hideTestFiles && filter.hiddenCount
